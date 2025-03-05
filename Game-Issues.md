@@ -1,3 +1,5 @@
+# IOP Buffer Overrun
+
 Some games allocate dynamic memory (`AllocSysMemory`) on the IOP, but write past the end of the requested buffer.
 
 When using the official method to boot such games, the memory layout will always be the same, and the buffer overrun will always overwrite the same memory area. Resulting in defined behaviour. When this memory area does not contain data crucial to the game, there is no issue. The game developers who tested these games will not have noticed these buffer overrun issue.
