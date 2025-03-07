@@ -18,3 +18,20 @@ For some games the above fix is not enough. A new module is created (patch_membo
 Games fixed:
 - Donkey Xote
 - Disney's Treasure Planet
+
+# Writing to EE <1MB memory
+Games are not allowed to use the first 1MB of the 32MB EE RAM. As defined in the EE_CORE linkfile:
+```
+	bios_rom   : ORIGIN = 0x00000000, LENGTH = 512K  /* The ROM overlaps with 512K of RAM. This RAM is used by the BIOS. */
+	bios_ram   : ORIGIN = 0x00080000, LENGTH = 512K  /* Used for BIOS updates, but mostly not used */
+```
+The EE_CORE runs in this region and also stores all IOP modules here to be used when rebooting. However, some games DO use this region causing neutrino to crash.
+
+## Fix 1
+After the first IOP reboot by the game, the EE_CORE can be deactivated. This means further reboots will not be possible, but at least neutrino will not crash. This is also called "mode 3". Use `-gc=3` to activate this mode.
+
+Games fixed:
+- Many, search for OPL or HDLoader compatibility lists
+
+## Detection
+If a game writes only a few bytes to this region then this can easily go undetected, but causing random issues on random releases. Neutrino adds a checksum to all loaded modules and checks this at each IOP reboot. If corruption is detected a color error code (1x purple + 2x red) will be displayed on screen and neutrino will freeze. Enable compatibility mode 3 if this happens.
