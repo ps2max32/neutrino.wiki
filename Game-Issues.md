@@ -13,11 +13,12 @@ Games fixed:
 - Splashdown
 
 ## Neutrino Fix 2
-For some games the above fix is not enough. A new module is created (patch_membo.irx) that makes **all** dynamic memory allocation 256b larger. Obviously this will cost extra IOP RAM on games using it. A new compatibility mode has been added that loads the new module: `-gc=7` "7: IOP: Fix game buffer overrun".
+For some games the above fix is not enough. A new module is created (patch_membo.irx) that makes **all** dynamic memory allocation larger (256b or more). Obviously this will cost extra IOP RAM on games using it. A new compatibility mode has been added that loads the new module: `-gc=7` "7: IOP: Fix game buffer overrun".
 
 Games fixed:
-- Donkey Xote
-- Disney's Treasure Planet
+- Donkey Xote - 256b
+- Disney's Treasure Planet - 256b
+- .HACK - 2kb
 
 # Writing to EE <1MB memory
 Games are not allowed to use the first 1MB of the 32MB EE RAM. As defined in the EE_CORE linkfile:
