@@ -19,6 +19,7 @@ Games fixed:
 - Donkey Xote - 256b
 - Disney's Treasure Planet - 256b
 - .HACK - 2kb
+- Inuyasha - Feudal Combat - 256b
 
 # Writing to EE <1MB memory
 Games are not allowed to use the first 1MB of the 32MB EE RAM. As defined in the EE_CORE linkfile:
